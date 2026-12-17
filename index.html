@@ -280,44 +280,28 @@
         </div>
       </section>
     </div>
-    <section id="rsvp">
-      <div class="sec-hd">
-        <div class="sec-en en">AWAITING YOUR REPLY</div>
-        <h2 class="sec-ti">出席回函</h2>
-        <p class="sec-de">敬請於婚禮前填寫回覆，送出後系統將自動寄送回函副本至您的信箱。</p>
-      </div>
-      <div class="rsvp">
-        <iframe name="h_if" style="display:none"></iframe>
-        <form
-          id="rf"
-          action="https://docs.google.com/forms/d/e/1FAIpQLSfrTU6OxT27XL7fl7upZu7ErIrxlRFOczNAd_5JN9gt0UF4rw/formResponse"
-          method="POST"
-          target="h_if"
-        >
-          <div class="fg">
-            <label class="fl" for="em">
-              電子郵件
-              <span>EMAIL ADDRESS</span>
-              <span class="req">*</span>
-            </label>
-            <p class="ht">送出後系統將自動寄送您的出席回函副本（若未收到請留意垃圾信件匣）。</p>
-            <input type="email" id="em" name="emailAddress" placeholder="example@email.com" required="" />
-          </div>
-          <div class="fg">
-            <label class="fl" for="gn">
-              姓名
-              <span>NAME</span>
-              <span class="req">*</span>
-            </label>
-            <input type="text" id="gn" name="entry.1847505976" placeholder="請輸入您的全名" required="" />
-          </div>
-          <div class="fg">
+   <section id="rsvp">
+    <div class="sec-hd">
+      <div class="sec-en en">AWAITING YOUR REPLY</div>
+      <h2 class="sec-ti">出席回函</h2>
+      <p class="sec-de">為統計人數，敬請盡快填寫回覆，期待在婚禮當天與您相見！</p>
+    </div>
+    <div class="rsvp">
+      <form id="rf" action="https://docs.google.com/forms/d/e/1FAIpQLSdyXKODA5i1VlVh34S5au_6KjpH5TZupN0rDn0GyhpupoMUVA/formResponse" method="POST">
+        <div class="fg">
+          <label class="fl" for="gn">姓名 <span>NAME</span><span class="req">*</span></label>
+          <input type="text" id="gn" name="entry.201913682" placeholder="請輸入您的全名" required />
+        </div>
+        <div class="fg">
+          <label class="fl" for="em">電子郵件 <span>EMAIL ADDRESS</span><span class="req">*</span></label>
+          <p class="ht">用於婚禮前發送行前通知與溫馨提醒。</p>
+          <input type="email" id="em" name="entry.628587550" placeholder="example@email.com" required />
+        </div>
+        <div class="fg">
             <label class="fl" for="rel">
-              與新人關係
-              <span>RELATIONSHIP TO THE COUPLE</span>
-              <span class="req">*</span>
-            </label>
-            <select id="rel" name="entry.1588675407" required="">
+               <div class="fg">
+          <label class="fl" for="rel">與新人關係 <span>RELATIONSHIP TO THE COUPLE</span><span class="req">*</span></label>
+          <select id="rel" name="entry.1504779563" required>
               <option value="" disabled="" selected="">請選擇您與新人的關係</option>
               <option value="男方家人親戚">男方家人親戚</option>
               <option value="男方好友同學">男方好友同學</option>
@@ -339,21 +323,21 @@
             <p class="ht">歡迎親友一同前來雙連長老教會觀禮（無人數限制，若僅參加晚宴請選 0）。</p>
             <div class="cw">
               <button type="button" class="cb" id="cer-minus">-</button>
-              <input type="text" id="cc" name="entry.51260093" value="1" class="ci" readonly="" required="" />
+              <input type="text" id="cc" name="entry.116885959" value="1" class="ci" readonly="" required="" />
               <button type="button" class="cb" id="cer-plus">+</button>
             </div>
           </div>
           <div class="fg">
             <label class="fl">
-              喜宴出席
+              出席飯店喜宴
               <span>BANQUET ATTENDANCE</span>
               <span class="req">*</span>
             </label>
             <p class="ht">因場地席次有限，本次喜宴採「一人一席」邀請制，誠摯邀請您親自前來見證。</p>
             <div class="rs">
               <label class="rc">
-                <input type="radio" name="entry.508063627" value="歡喜出席（1 位，僅限本人）" required="" />
-                <span>歡喜出席（1 位，僅限本人）</span>
+                <input type="radio" name="entry.725158429" value="鐵定出席（ 1 位，僅限本人）" required="" />
+                <span>鐵定出席（ 1 位，僅限本人）</span>
               </label>
               <label class="rc">
                 <input type="radio" name="entry.508063627" value="不克出席，心意與祝福同在" />
@@ -378,11 +362,11 @@
             </label>
             <div class="rs">
               <label class="rc">
-                <input type="radio" name="entry.1430060323" value="是，請寄給我" id="py" required="" />
+                <input type="radio" name="entry.240223301" value="是，請寄給我" id="py" required="" />
                 <span>是，請寄給我</span>
               </label>
               <label class="rc">
-                <input type="radio" name="entry.1430060323" value="不需要，看電子喜帖即可" id="pn" />
+                <input type="radio" name="entry.240223301" value="不需要，看電子喜帖即可" id="pn" />
                 <span>不需要，看電子喜帖即可</span>
               </label>
             </div>
@@ -393,14 +377,14 @@
               <span>MAILING ADDRESS</span>
               <span class="req">*</span>
             </label>
-            <input type="text" id="addr" name="entry.1445340010" placeholder="例如：116 台北市文山區..." />
+            <input type="text" id="addr" name="entry.903405154" placeholder="例如：116 台北市文山區..." />
             <a
               href="https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=208"
               target="_blank"
               rel="noopener"
               class="zl"
             >
-              查詢 3+3 郵遞區號（中華郵政）
+              查詢 郵遞區號 3 碼（中華郵政）
             </a>
           </div>
           <div class="fg">
@@ -411,7 +395,7 @@
             </label>
             <textarea
               id="wishes"
-              name="entry.2116395460"
+              name="entry.1659928764"
               rows="3"
               placeholder="歡迎留下對我們的祝福；若有攜伴、兒童椅、素食或其他需求也請在此告訴我們喔！"
             ></textarea>
@@ -488,12 +472,12 @@
                 x.closest('.rc').classList.remove('sel');
               });
               r.closest('.rc').classList.add('sel');
-              if (n === 'entry.1430060323') {
+              if (n === 'entry.240223301') {
                 var g = document.getElementById('addr-g'), i = document.getElementById('addr');
                 if (r.id === 'py') { g.style.display = 'block'; i.required = true; }
                 else { g.style.display = 'none'; i.required = false; i.value = ''; }
               }
-              if (n === 'entry.508063627') {
+              if (n === 'entry.725158429') {
                 var w = document.getElementById('wishes'), q = document.getElementById('wreq');
                 if (r.id === 'sr') { w.required = true; q.style.display = 'inline'; w.focus(); }
                 else { w.required = false; q.style.display = 'none'; }
