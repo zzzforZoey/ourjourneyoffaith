@@ -9,9 +9,9 @@
       :root{--bg:#FBF8F5;--blush:#F4EAE6;--white:#FFF;--rose:#B88B92;--dark:#8E636A;--peach:#DF9E88;--txt:#4D413E;--muted:#7F706D;--bdr:#E8D9D3}
       *{box-sizing:border-box;margin:0;padding:0}
       html{scroll-behavior:smooth}
-      body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden;width:100%}
-      h1,h2,h3,.serif{font-family:'Noto Serif TC',serif}
-      .en{font-family:'Cormorant Garamond',serif;letter-spacing:.08em}
+      body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden;width:100%}
+      h1,h2,h3,.serif{font-family:'Noto Serif TC','Songti TC','Noto Serif CJK TC','PMingLiU','STSong',serif}
+      .en{font-family:'Cormorant Garamond','Times New Roman',Georgia,serif;letter-spacing:.08em}
       .nw{white-space:nowrap;display:inline-block}
       nav{position:sticky;top:0;z-index:900;background:rgba(251,248,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bdr);padding:12px 16px;display:flex;justify-content:center;gap:22px;font-size:13.5px}
       nav a{text-decoration:none;color:var(--txt);font-weight:500}
@@ -368,12 +368,12 @@
             </label>
             <div class="rs">
               <label class="rc">
-                <input type="radio" name="entry.240223301" value="是，請寄給我" id="py" required="" />
-                <span>是，請寄給我</span>
-              </label>
-              <label class="rc">
                 <input type="radio" name="entry.240223301" value="不需要，看電子喜帖即可" id="pn" />
                 <span>不需要，看電子喜帖即可</span>
+              </label>
+                <label class="rc">
+                <input type="radio" name="entry.240223301" value="是，請寄給我" id="py" required="" />
+                <span>是，請寄給我</span>
               </label>
             </div>
           </div>
