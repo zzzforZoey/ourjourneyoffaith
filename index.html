@@ -341,8 +341,8 @@
             <p class="ht">因場地席次有限，本次喜宴採「一人一席」邀請制，誠摯邀請您親自前來見證。</p>
             <div class="rs">
               <label class="rc">
-                <input type="radio" name="entry.725158429" value="鐵定出席（ 1 位，僅限本人）" required="" />
-                <span>鐵定出席（&nbsp;1 位，僅限本人）</span>
+                <input type="radio" name="entry.725158429" value="鐵定出席（ 1 位，僅限本人，僅提供葷食）" required="" />
+                <span>鐵定出席（&nbsp;1&nbsp;位，僅限本人，僅提供葷食）</span>
               </label>
               <label class="rc">
                 <input type="radio" name="entry.725158429" value="不克出席，心意與祝福同在" />
@@ -423,107 +423,87 @@
       <p class="serif" style="font-size:16px;color:var(--dark);margin-bottom:4px">維信 &amp; 心柔｜信心的旅途</p>
       <p class="en">2027.03.14 · Our Journey of Faith</p>
     </footer>
-    <script>
-      (function() {
-        var target = new Date('2027-03-14T15:00:00+08:00').getTime();
-        function pad(n) { return n < 10 ? '0' + n : String(n); }
-        function tick() {
-          var dEl = document.getElementById('d');
-          var hEl = document.getElementById('h');
-          var mEl = document.getElementById('m');
-          var sEl = document.getElementById('s');
-          if (!dEl || !hEl || !mEl || !sEl) return;
-          var diff = target - new Date().getTime();
-          if (diff <= 0) {
-            dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = '00';
-            return;
-          }
-          var days = Math.floor(diff / 86400000);
-          var hrs = Math.floor((diff % 86400000) / 3600000);
-          var mins = Math.floor((diff % 3600000) / 60000);
-          var secs = Math.floor((diff % 60000) / 1000);
-          dEl.textContent = pad(days);
-          hEl.textContent = pad(hrs);
-          mEl.textContent = pad(mins);
-          sEl.textContent = pad(secs);
-        }
-        function initAll() {
-          tick();
-          if (!window._cdTimer) {
-            window._cdTimer = setInterval(tick, 1000);
-          }
-          var cc = document.getElementById('cc');
-          var minusBtn = document.getElementById('cer-minus');
-          var plusBtn = document.getElementById('cer-plus');
-          if (minusBtn && cc && !minusBtn._bound) {
-            minusBtn._bound = true;
-            minusBtn.addEventListener('click', function() {
-              cc.value = Math.max(0, parseInt(cc.value || '0', 10) - 1);
-            });
-          }
-          if (plusBtn && cc && !plusBtn._bound) {
-            plusBtn._bound = true;
-            plusBtn.addEventListener('click', function() {
-              cc.value = Math.max(0, parseInt(cc.value || '0', 10) + 1);
-            });
-          }
-          var radios = document.querySelectorAll('.rc input[type="radio"]');
-          radios.forEach(function(r) {
-            if (r._bound) return;
-            r._bound = true;
-            r.addEventListener('change', function() {
-              var n = r.name;
-              document.querySelectorAll('input[name="' + n + '"]').forEach(function(x) {
-                x.closest('.rc').classList.remove('sel');
-              });
-              r.closest('.rc').classList.add('sel');
-              if (n === 'entry.240223301') {
-                var g = document.getElementById('addr-g'), i = document.getElementById('addr');
-                if (r.id === 'py') { g.style.display = 'block'; i.required = true; }
-                else { g.style.display = 'none'; i.required = false; i.value = ''; }
-              }
-              if (n === 'entry.725158429') {
-                var w = document.getElementById('wishes'), q = document.getElementById('wreq');
-                if (r.id === 'sr') { w.required = true; q.style.display = 'inline'; w.focus(); }
-                else { w.required = false; q.style.display = 'none'; }
-              }
-            });
+      <script>
+    (function() {
+      var target = new Date('2027-03-14T15:00:00+08:00').getTime();
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        var dEl = document.getElementById('d'), hEl = document.getElementById('h'), mEl = document.getElementById('m'), sEl = document.getElementById('s');
+        if (!dEl) return;
+        var diff = target - new Date().getTime();
+        if (diff <= 0) { dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = '00'; return; }
+        dEl.textContent = pad(Math.floor(diff / 86400000));
+        hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      var cc = document.getElementById('cc');
+      document.getElementById('cer-minus').addEventListener('click', function() {
+        cc.value = Math.max(0, parseInt(cc.value || '0', 10) - 1);
+      });
+      document.getElementById('cer-plus').addEventListener('click', function() {
+        cc.value = Math.max(0, parseInt(cc.value || '0', 10) + 1);
+      });
+
+      document.querySelectorAll('.rc input[type="radio"]').forEach(function(r) {
+        r.addEventListener('change', function() {
+          document.querySelectorAll('input[name="' + r.name + '"]').forEach(function(x) {
+            x.closest('.rc').classList.remove('sel');
           });
-          var rf = document.getElementById('rf');
-          var sb = document.getElementById('sb');
-          var okBox = document.getElementById('ok-box');
-          var resetBtn = document.getElementById('reset-form-btn');
-          if (rf && !rf._bound) {
-            rf._bound = true;
-            rf.addEventListener('submit', function() {
-              if (sb) { sb.disabled = true; sb.textContent = '傳送中，請稍候...'; }
-              setTimeout(function() {
-                rf.style.display = 'none';
-                if (okBox) { okBox.style.display = 'block'; okBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-              }, 900);
-            });
+          r.closest('.rc').classList.add('sel');
+          if (r.name === 'entry.240223301') {
+            var g = document.getElementById('addr-g'), i = document.getElementById('addr');
+            if (r.id === 'py') { g.style.display = 'block'; i.required = true; }
+            else { g.style.display = 'none'; i.required = false; i.value = ''; }
           }
-          if (resetBtn && rf && !resetBtn._bound) {
-            resetBtn._bound = true;
-            resetBtn.addEventListener('click', function() {
-              rf.reset();
-              document.querySelectorAll('.rc').forEach(function(c) { c.classList.remove('sel'); });
-              document.getElementById('addr-g').style.display = 'none';
-              document.getElementById('addr').required = false;
-              document.getElementById('wishes').required = false;
-              document.getElementById('wreq').style.display = 'none';
-              if (sb) { sb.disabled = false; sb.textContent = '確認送出回函 Submit'; }
-              if (okBox) okBox.style.display = 'none';
-              rf.style.display = 'block';
-            });
+          if (r.name === 'entry.725158429') {
+            var w = document.getElementById('wishes'), q = document.getElementById('wreq');
+            if (r.id === 'sr') { w.required = true; q.style.display = 'inline'; w.focus(); }
+            else { w.required = false; q.style.display = 'none'; }
           }
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initAll);
-        } else {
-          initAll();
-        }
-      })();
-    </script>
-  </body>
+        });
+      });
+
+      var rf = document.getElementById('rf'), sb = document.getElementById('sb'), okBox = document.getElementById('ok-box');
+      rf.addEventListener('submit', function(e) {
+        e.preventDefault();
+        sb.disabled = true;
+        sb.textContent = '傳送中，請稍候...';
+        var formData = new FormData(rf);
+        var params = new URLSearchParams();
+        formData.forEach(function(val, key) { params.append(key, val); });
+
+        fetch(rf.action, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        }).then(function() {
+          rf.style.display = 'none';
+          okBox.style.display = 'block';
+          okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }).catch(function() {
+          rf.style.display = 'none';
+          okBox.style.display = 'block';
+        });
+      });
+
+      document.getElementById('reset-form-btn').addEventListener('click', function() {
+        rf.reset();
+        document.querySelectorAll('.rc').forEach(function(c) { c.classList.remove('sel'); });
+        document.getElementById('addr-g').style.display = 'none';
+        document.getElementById('addr').required = false;
+        document.getElementById('wishes').required = false;
+        document.getElementById('wreq').style.display = 'none';
+        sb.disabled = false;
+        sb.textContent = '確認送出回函 Submit';
+        okBox.style.display = 'none';
+        rf.style.display = 'block';
+      });
+    })();
+  </script>
+</body>
 </html>
