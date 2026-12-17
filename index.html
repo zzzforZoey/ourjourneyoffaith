@@ -588,14 +588,29 @@
         });
 
         var rf = document.getElementById('rf'), sb = document.getElementById('sb'), okBox = document.getElementById('ok-box');
-        rf.addEventListener('submit', function() {
+        rf.addEventListener('submit', function(e) {
+          e.preventDefault();
           sb.disabled = true;
           sb.textContent = '傳送中，請稍候...';
-          setTimeout(function() {
+          var formData = new FormData(rf);
+          formData.append('fvv', '1');
+          formData.append('pageHistory', '0');
+          var params = new URLSearchParams();
+          formData.forEach(function(val, key) { params.append(key, val); });
+
+          fetch(rf.action, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: params.toString()
+          }).then(function() {
             rf.style.display = 'none';
             okBox.style.display = 'block';
             okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 1000);
+          }).catch(function() {
+            rf.style.display = 'none';
+            okBox.style.display = 'block';
+          });
         });
 
         document.getElementById('reset-form-btn').addEventListener('click', function() {
@@ -614,3 +629,4 @@
     </script>
   </body>
 </html>
+
