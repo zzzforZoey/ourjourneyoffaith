@@ -543,5 +543,74 @@
         }
       })();
     </script>
+    <script>
+      (function() {
+        var target = new Date('2027-03-14T15:00:00+08:00').getTime();
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        function tick() {
+          var dEl = document.getElementById('d'), hEl = document.getElementById('h'), mEl = document.getElementById('m'), sEl = document.getElementById('s');
+          if (!dEl) return;
+          var diff = target - new Date().getTime();
+          if (diff <= 0) { dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = '00'; return; }
+          dEl.textContent = pad(Math.floor(diff / 86400000));
+          hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+          mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+          sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        var cc = document.getElementById('cc');
+        document.getElementById('cer-minus').addEventListener('click', function() {
+          cc.value = Math.max(0, parseInt(cc.value || '0', 10) - 1);
+        });
+        document.getElementById('cer-plus').addEventListener('click', function() {
+          cc.value = Math.max(0, parseInt(cc.value || '0', 10) + 1);
+        });
+
+        document.querySelectorAll('.rc input[type="radio"]').forEach(function(r) {
+          r.addEventListener('change', function() {
+            document.querySelectorAll('input[name="' + r.name + '"]').forEach(function(x) {
+              x.closest('.rc').classList.remove('sel');
+            });
+            r.closest('.rc').classList.add('sel');
+            if (r.name === 'entry.1430060323') {
+              var g = document.getElementById('addr-g'), i = document.getElementById('addr');
+              if (r.id === 'py') { g.style.display = 'block'; i.required = true; }
+              else { g.style.display = 'none'; i.required = false; i.value = ''; }
+            }
+            if (r.name === 'entry.508063627') {
+              var w = document.getElementById('wishes'), q = document.getElementById('wreq');
+              if (r.id === 'sr') { w.required = true; q.style.display = 'inline'; w.focus(); }
+              else { w.required = false; q.style.display = 'none'; }
+            }
+          });
+        });
+
+        var rf = document.getElementById('rf'), sb = document.getElementById('sb'), okBox = document.getElementById('ok-box');
+        rf.addEventListener('submit', function() {
+          sb.disabled = true;
+          sb.textContent = '傳送中，請稍候...';
+          setTimeout(function() {
+            rf.style.display = 'none';
+            okBox.style.display = 'block';
+            okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 1000);
+        });
+
+        document.getElementById('reset-form-btn').addEventListener('click', function() {
+          rf.reset();
+          document.querySelectorAll('.rc').forEach(function(c) { c.classList.remove('sel'); });
+          document.getElementById('addr-g').style.display = 'none';
+          document.getElementById('addr').required = false;
+          document.getElementById('wishes').required = false;
+          document.getElementById('wreq').style.display = 'none';
+          sb.disabled = false;
+          sb.textContent = '確認送出回函 Submit';
+          okBox.style.display = 'none';
+          rf.style.display = 'block';
+        });
+      })();
+    </script>
   </body>
 </html>
